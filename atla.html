@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pairaaa — !atla Havuz Atlama Oyunu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg-card: rgba(21, 16, 27, 0.94);
@@ -24,13 +27,16 @@
       --font-body: 'Nunito', 'Fredoka', system-ui, -apple-system, sans-serif;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       width: 100vw;
       height: 100vh;
       overflow: hidden;
@@ -300,9 +306,17 @@
       flex-shrink: 0;
     }
 
-    .board-row.rank-1 .board-rank { color: var(--gold); }
-    .board-row.rank-2 .board-rank { color: var(--lilac-bright); }
-    .board-row.rank-3 .board-rank { color: var(--rose); }
+    .board-row.rank-1 .board-rank {
+      color: var(--gold);
+    }
+
+    .board-row.rank-2 .board-rank {
+      color: var(--lilac-bright);
+    }
+
+    .board-row.rank-3 .board-rank {
+      color: var(--rose);
+    }
 
     .board-user {
       flex: 1;
@@ -335,7 +349,9 @@
       flex-shrink: 0;
     }
 
-    .board-row.rank-1 .board-score { color: var(--gold); }
+    .board-row.rank-1 .board-score {
+      color: var(--gold);
+    }
 
     .board-empty {
       padding: 12px 6px;
@@ -374,10 +390,16 @@
       background: #f59e0b;
     }
 
-    .debug-dot.ok { background: #34d399; }
-    .debug-dot.err { background: #f43f5e; }
+    .debug-dot.ok {
+      background: #34d399;
+    }
+
+    .debug-dot.err {
+      background: #f43f5e;
+    }
   </style>
 </head>
+
 <body tabindex="0">
   <canvas id="gameCanvas"></canvas>
 
@@ -391,7 +413,8 @@
         </div>
         <span id="queueCount" class="queue-count">0 Kişi</span>
       </div>
-      <div class="queue-sub">Katılmak için <strong>!atla</strong> yaz • Başlatmak için mod <strong>!atlat</strong> yazar</div>
+      <div class="queue-sub">Katılmak için <strong>!atla</strong> yaz • Başlatmak için mod <strong>!atlat</strong> yazar
+      </div>
       <div id="queueChips" class="queue-chips"></div>
     </div>
 
@@ -1597,7 +1620,7 @@
       // =========================================================================
       function loadLeaderboard() {
         if (CONFIG.resetOnLoad) {
-          try { localStorage.removeItem(CONFIG.leaderboardKey); } catch {}
+          try { localStorage.removeItem(CONFIG.leaderboardKey); } catch { }
           return [];
         }
         try {
@@ -1622,7 +1645,7 @@
       function saveLeaderboard() {
         try {
           localStorage.setItem(CONFIG.leaderboardKey, JSON.stringify(leaderboard));
-        } catch {}
+        } catch { }
       }
 
       function recordScore(username, score, mode) {
@@ -1926,22 +1949,22 @@
 
       // Kraliçeler için çok çeşitli rota profilleri (aynı rotadan art arda 100 atmaması için)
       const QUEEN_ROUTE_PROFILES = [
-        { xMin: 0.05, xMax: 0.16, dir:  1, vyFrac: [0.00, 0.35], axFrac: [0.00, 0.45] },
-        { xMin: 0.05, xMax: 0.16, dir:  1, vyFrac: [0.55, 1.00], axFrac: [0.50, 1.00] },
+        { xMin: 0.05, xMax: 0.16, dir: 1, vyFrac: [0.00, 0.35], axFrac: [0.00, 0.45] },
+        { xMin: 0.05, xMax: 0.16, dir: 1, vyFrac: [0.55, 1.00], axFrac: [0.50, 1.00] },
         { xMin: 0.06, xMax: 0.18, dir: -1, vyFrac: [0.15, 0.65], axFrac: [0.20, 0.80] },
-        { xMin: 0.18, xMax: 0.33, dir:  1, vyFrac: [0.00, 0.45], axFrac: [0.35, 0.90] },
+        { xMin: 0.18, xMax: 0.33, dir: 1, vyFrac: [0.00, 0.45], axFrac: [0.35, 0.90] },
         { xMin: 0.18, xMax: 0.33, dir: -1, vyFrac: [0.40, 0.95], axFrac: [0.05, 0.55] },
-        { xMin: 0.34, xMax: 0.48, dir:  1, vyFrac: [0.10, 0.55], axFrac: [0.10, 0.60] },
+        { xMin: 0.34, xMax: 0.48, dir: 1, vyFrac: [0.10, 0.55], axFrac: [0.10, 0.60] },
         { xMin: 0.34, xMax: 0.48, dir: -1, vyFrac: [0.50, 1.00], axFrac: [0.40, 1.00] },
-        { xMin: 0.36, xMax: 0.49, dir:  1, vyFrac: [0.60, 1.00], axFrac: [0.55, 1.00] },
+        { xMin: 0.36, xMax: 0.49, dir: 1, vyFrac: [0.60, 1.00], axFrac: [0.55, 1.00] },
         { xMin: 0.51, xMax: 0.64, dir: -1, vyFrac: [0.00, 0.45], axFrac: [0.05, 0.55] },
-        { xMin: 0.51, xMax: 0.64, dir:  1, vyFrac: [0.45, 0.95], axFrac: [0.45, 0.95] },
+        { xMin: 0.51, xMax: 0.64, dir: 1, vyFrac: [0.45, 0.95], axFrac: [0.45, 0.95] },
         { xMin: 0.52, xMax: 0.66, dir: -1, vyFrac: [0.55, 1.00], axFrac: [0.50, 1.00] },
         { xMin: 0.67, xMax: 0.82, dir: -1, vyFrac: [0.00, 0.45], axFrac: [0.35, 0.90] },
-        { xMin: 0.67, xMax: 0.82, dir:  1, vyFrac: [0.35, 0.90], axFrac: [0.05, 0.55] },
+        { xMin: 0.67, xMax: 0.82, dir: 1, vyFrac: [0.35, 0.90], axFrac: [0.05, 0.55] },
         { xMin: 0.82, xMax: 0.94, dir: -1, vyFrac: [0.00, 0.35], axFrac: [0.00, 0.45] },
         { xMin: 0.82, xMax: 0.94, dir: -1, vyFrac: [0.55, 1.00], axFrac: [0.50, 1.00] },
-        { xMin: 0.84, xMax: 0.95, dir:  1, vyFrac: [0.15, 0.70], axFrac: [0.20, 0.85] }
+        { xMin: 0.84, xMax: 0.95, dir: 1, vyFrac: [0.15, 0.70], axFrac: [0.20, 0.85] }
       ];
       const recentQueenRoutes = [];
 
@@ -1978,8 +2001,15 @@
         return { landX: x, bounces };
       }
 
-      function pickLuckyQueenKinematics(spec, targetX) {
+      function getQueenLuckyChance(style) {
+        if (!style || !style.isQueen) return 0;
+        if (style.role === 'queen_cat') return 1.0; // pairaaa direkt 100 (çeşitli rotalardan)
+        return 0.24; // himilayk ~%24 şanslı
+      }
+
+      function pickLuckyQueenKinematics(spec, targetX, luckyChance) {
         const capVx = spec.maxVxCap;
+        const chance = typeof luckyChance === 'number' ? luckyChance : 0.24;
         const makeRandom = () => {
           const dir = Math.random() < 0.5 ? -1 : 1;
           const x = rand(spec.xMin, spec.xMax);
@@ -1992,8 +2022,7 @@
           return { x, y: spec.y0, vx, vy, ax, ay };
         };
 
-        // %24 olasılıkla 16 farklı rota profilinden (son kullanılanlar hariç) tam 100'e inen şanslı rota bul
-        if (Math.random() < 0.24) {
+        function solveFromProfiles(samplesCount) {
           const order = [];
           for (let i = 0; i < QUEEN_ROUTE_PROFILES.length; i++) order.push(i);
           for (let i = order.length - 1; i > 0; i--) {
@@ -2012,13 +2041,12 @@
             const ay = rand(spec.ayMin, spec.ayMax);
             const ax = dir * (spec.axMin + (spec.axMax - spec.axMin) * rand(prof.axFrac[0], prof.axFrac[1]));
             const minVx = Math.max(vy * spec.vxRatioMin, spec.vxMinAbs);
-            const maxVx = Math.min(capVx * 0.92, Math.max(vy * spec.vxRatioMax, spec.vxMaxAbs));
+            const maxVx = Math.min(capVx * 0.95, Math.max(vy * spec.vxRatioMax, spec.vxMaxAbs));
 
-            const samples = 12;
             let prevS = null;
             let bestDirect = null;
-            for (let s = 0; s <= samples; s++) {
-              const mag = minVx + ((maxVx - minVx) * s) / samples;
+            for (let s = 0; s <= samplesCount; s++) {
+              const mag = minVx + ((maxVx - minVx) * s) / samplesCount;
               const sim = simulateLandingX(x, spec.y0, dir * mag, vy, ax, ay, capVx);
               const err = sim.landX - targetX;
               if (!bestDirect || Math.abs(err) < Math.abs(bestDirect.err)) {
@@ -2029,7 +2057,7 @@
                 let lo = prevS.mag;
                 let hi = mag;
                 let loErr = prevS.err;
-                for (let iter = 0; iter < 9; iter++) {
+                for (let iter = 0; iter < 10; iter++) {
                   const mid = (lo + hi) * 0.5;
                   const midSim = simulateLandingX(x, spec.y0, dir * mid, vy, ax, ay, capVx);
                   const midErr = midSim.landX - targetX;
@@ -2047,7 +2075,7 @@
                 }
                 const finalMag = (lo + hi) * 0.5;
                 const finalSim = simulateLandingX(x, spec.y0, dir * finalMag, vy, ax, ay, capVx);
-                if (Math.abs(finalSim.landX - targetX) <= 3.5) {
+                if (Math.abs(finalSim.landX - targetX) <= 4.0) {
                   recentQueenRoutes.push(profIdx);
                   if (recentQueenRoutes.length > 6) recentQueenRoutes.shift();
                   return { x, y: spec.y0, vx: dir * finalMag, vy, ax, ay, routeIdx: profIdx };
@@ -2055,15 +2083,28 @@
               }
               prevS = { mag, err, bounces: sim.bounces };
             }
-            if (bestDirect && Math.abs(bestDirect.err) <= 3.5) {
+            if (bestDirect && Math.abs(bestDirect.err) <= 4.0) {
               recentQueenRoutes.push(profIdx);
               if (recentQueenRoutes.length > 6) recentQueenRoutes.shift();
               return { x, y: spec.y0, vx: dir * bestDirect.mag, vy, ax, ay, routeIdx: profIdx };
             }
           }
+          return null;
         }
 
-        // Kalan %76 durumda 3 rastgele adaydan havuza en yakın olanını seç (doğal skor dağılımı + ara sıra ıskalama)
+        if (chance >= 1 || Math.random() < chance) {
+          const hit = solveFromProfiles(14);
+          if (hit) return hit;
+
+          if (chance >= 1) {
+            for (let retry = 0; retry < 4; retry++) {
+              const retryHit = solveFromProfiles(24);
+              if (retryHit) return retryHit;
+            }
+          }
+        }
+
+        // Kalan durumda 3 rastgele adaydan havuza en yakın olanını seç (doğal skor dağılımı + ara sıra ıskalama)
         let best = null;
         let bestDist = Infinity;
         for (let i = 0; i < 3; i++) {
@@ -2106,7 +2147,7 @@
               vxMinAbs: 165 * sx, vxMaxAbs: 315 * sx,
               axMin: 18 * sx, axMax: 48 * sx,
               maxVxCap: j.maxVx
-            }, px);
+            }, px, getQueenLuckyChance(j.style));
             j.x = k.x; j.y = k.y; j.vx = k.vx; j.vy = k.vy; j.ax = k.ax; j.ay = k.ay;
           } else {
             const dir = Math.random() < 0.5 ? -1 : 1;
@@ -2124,27 +2165,91 @@
           j.chuteOpenAge = 0;
         } else if (actualMode === 'tarzan') {
           // Ekran boyutuna göre matematiksel olarak havuzu hedefleyen sarmaşık sarkaç fiziği
-          const side = px > W * 0.55 ? -1 : (px < W * 0.45 ? 1 : (Math.random() < 0.5 ? -1 : 1));
           const L = Math.min(H * 0.45, 450);
           const gPend = 680 * sy;
           const gFlight = 740 * sy;
-          const theta0 = side * rand(0.98, 1.18);
-          const releaseTheta = -side * rand(0.28, 0.50);
+          const qChance = getQueenLuckyChance(j.style);
+          const isLuckyHit = qChance >= 1 || (qChance > 0 && Math.random() < qChance);
 
-          // Enerji korunumu ile beklenen iniş mesafesini hesapla (+ eğlenceli sapma)
-          const cosDiff = Math.max(0.05, Math.cos(releaseTheta) - Math.cos(theta0));
-          const vMag = Math.sqrt(2 * gPend * L * cosDiff);
-          const vxRel = -side * vMag * Math.cos(releaseTheta);
-          const vyRel = -vMag * Math.abs(Math.sin(releaseTheta));
-          const dropY = Math.max(120, pool.waterY - (L * Math.cos(releaseTheta)));
-          const disc = vyRel * vyRel + 2 * gFlight * dropY;
-          const tFlight = (-vyRel + Math.sqrt(Math.max(1, disc))) / gFlight;
-          const predictedTravel = Math.sin(releaseTheta) * L + vxRel * tFlight;
+          let side = px > W * 0.55 ? -1 : (px < W * 0.45 ? 1 : (Math.random() < 0.5 ? -1 : 1));
+          let theta0 = side * rand(0.98, 1.18);
+          let releaseTheta = -side * rand(0.28, 0.50);
+          let anchorX = px;
 
-          const variance = j.style.isQueen
-            ? (Math.random() < 0.24 ? rand(-3.5, 3.5) : rand(-pool.width * 0.48, pool.width * 0.48))
-            : rand(-pool.width * 0.62, pool.width * 0.62);
-          const anchorX = clamp(px - predictedTravel + variance, 90, W - 90);
+          const calcTarzanTravel = (s, th0, relTh) => {
+            const cosDiff = Math.max(0.05, Math.cos(relTh) - Math.cos(th0));
+            const vMag = Math.sqrt(2 * gPend * L * cosDiff);
+            const vxRel = -s * vMag * Math.cos(relTh);
+            const vyRel = -vMag * Math.abs(Math.sin(relTh));
+            const dropY = Math.max(120, pool.waterY - (L * Math.cos(relTh)));
+            const disc = vyRel * vyRel + 2 * gFlight * dropY;
+            const tFlight = (-vyRel + Math.sqrt(Math.max(1, disc))) / gFlight;
+            return Math.sin(relTh) * L + vxRel * tFlight;
+          };
+
+          const simTarzanLandingX = (candAnchor, s, th0, relTh) => {
+            const dt = clamp(avgFrameDt || (1 / 60), 1 / 240, 1 / 30);
+            let attached = true;
+            let th = th0;
+            let om = 0;
+            let x = candAnchor + Math.sin(th) * L;
+            let y = -8 + Math.cos(th) * L;
+            let vx = 0, vy = 0;
+            for (let step = 0; step < Math.ceil(12 / dt); step++) {
+              if (attached) {
+                om += -(gPend / L) * Math.sin(th) * dt;
+                th += om * dt;
+                x = candAnchor + Math.sin(th) * L;
+                y = -8 + Math.cos(th) * L;
+                if (s < 0 ? (th >= relTh) : (th <= relTh)) {
+                  attached = false;
+                  const vTan = om * L;
+                  vx = Math.cos(th) * vTan;
+                  vy = -Math.sin(th) * vTan;
+                }
+              } else {
+                vy += gFlight * dt;
+                x += vx * dt;
+                y += vy * dt;
+              }
+              if (x < 36) { x = 36; vx = Math.abs(vx) * 0.85; }
+              else if (x > W - 36) { x = W - 36; vx = -Math.abs(vx) * 0.85; }
+              if (y >= pool.waterY) return x;
+            }
+            return x;
+          };
+
+          if (isLuckyHit) {
+            let solved = false;
+            for (let attempt = 0; attempt < 36; attempt++) {
+              const s = attempt < 6 ? side : (Math.random() < 0.5 ? -1 : 1);
+              const th0 = s * rand(0.62, 1.16);
+              const relTh = -s * rand(0.12, 0.48);
+              const travel = calcTarzanTravel(s, th0, relTh);
+              let candAnchor = px - travel;
+              if (candAnchor < 90 || candAnchor > W - 90) continue;
+              // Ayrık adım farkını telafi et
+              const simX1 = simTarzanLandingX(candAnchor, s, th0, relTh);
+              candAnchor = candAnchor + (px - simX1) + rand(-2.5, 2.5);
+              if (candAnchor < 90 || candAnchor > W - 90) continue;
+              const simX2 = simTarzanLandingX(candAnchor, s, th0, relTh);
+              if (Math.abs(simX2 - px) <= 4.5) {
+                side = s; theta0 = th0; releaseTheta = relTh; anchorX = candAnchor;
+                solved = true;
+                break;
+              }
+            }
+            if (!solved) {
+              const travel = calcTarzanTravel(side, theta0, releaseTheta);
+              anchorX = clamp(px - travel, 90, W - 90);
+            }
+          } else {
+            const predictedTravel = calcTarzanTravel(side, theta0, releaseTheta);
+            const variance = qChance > 0
+              ? rand(-pool.width * 0.48, pool.width * 0.48)
+              : rand(-pool.width * 0.62, pool.width * 0.62);
+            anchorX = clamp(px - predictedTravel + variance, 90, W - 90);
+          }
 
           j.tarzan = {
             attached: true,
@@ -2171,7 +2276,7 @@
               vxMinAbs: 290 * sx, vxMaxAbs: 440 * sx,
               axMin: 72 * sx, axMax: 130 * sx,
               maxVxCap: j.maxVx
-            }, px);
+            }, px, getQueenLuckyChance(j.style));
             j.x = k.x; j.y = k.y; j.vx = k.vx; j.vy = k.vy; j.ax = k.ax; j.ay = k.ay;
           } else {
             const dir = Math.random() < 0.5 ? -1 : 1;
@@ -2197,7 +2302,7 @@
               vxMinAbs: 145 * sx, vxMaxAbs: 255 * sx,
               axMin: 14 * sx, axMax: 38 * sx,
               maxVxCap: j.maxVx
-            }, px);
+            }, px, getQueenLuckyChance(j.style));
             j.x = k.x; j.y = k.y; j.vx = k.vx; j.vy = k.vy; j.ax = k.ax; j.ay = k.ay;
           } else {
             const dir = Math.random() < 0.5 ? -1 : 1;
@@ -2220,6 +2325,78 @@
         return j;
       }
 
+      function simulateDuoLandingX(baseX, vx0, vy0, ax0, ay0, maxVx, snapY, targetIdx, radA, radB) {
+        const sx = getScaleX();
+        const dt = clamp(avgFrameDt || (1 / 60), 1 / 240, 1 / 30);
+        let ax = clamp(baseX - 30.5, 50, W - 110);
+        let bx = ax + 61;
+        let ay = -32, by = -32;
+        let avx = vx0, bvx = vx0;
+        let avy = vy0, bvy = vy0;
+        let aax = ax0, bax = ax0;
+        let snapped = false;
+        let aAir = true, bAir = true;
+        const minDist = radA + radB;
+        const maxSteps = Math.ceil(16 / dt);
+        for (let step = 0; step < maxSteps; step++) {
+          if (!snapped && aAir && bAir) {
+            const avgY = (ay + by) * 0.5;
+            if (avgY >= snapY) {
+              snapped = true;
+              avx -= 24 * sx;
+              bvx += 24 * sx;
+            } else {
+              const dx = bx - ax;
+              const dy = by - ay;
+              const dist = Math.hypot(dx, dy) || 1;
+              const fx = (dx / dist) * (dist - 61) * 14;
+              avx += fx * dt;
+              bvx -= fx * dt;
+            }
+          }
+          if (aAir) {
+            avx = clamp(avx + computeEffectiveAx(avx, aax, maxVx) * dt, -maxVx, maxVx);
+            avy += ay0 * dt;
+            ax += avx * dt; ay += avy * dt;
+            if (ax < 36) { ax = 36; avx = Math.abs(avx) * 0.85; aax = Math.abs(aax); }
+            else if (ax > W - 36) { ax = W - 36; avx = -Math.abs(avx) * 0.85; aax = -Math.abs(aax); }
+          }
+          if (bAir) {
+            bvx = clamp(bvx + computeEffectiveAx(bvx, bax, maxVx) * dt, -maxVx, maxVx);
+            bvy += ay0 * dt;
+            bx += bvx * dt; by += bvy * dt;
+            if (bx < 36) { bx = 36; bvx = Math.abs(bvx) * 0.85; bax = Math.abs(bax); }
+            else if (bx > W - 36) { bx = W - 36; bvx = -Math.abs(bvx) * 0.85; bax = -Math.abs(bax); }
+          }
+          if (aAir && bAir) {
+            const dx = bx - ax;
+            const dy = by - ay;
+            const dist = Math.hypot(dx, dy);
+            if (dist < minDist) {
+              const signX = Math.abs(dx) > 0.5 ? (dx > 0 ? 1 : -1) : -1;
+              const overlap = minDist - dist;
+              ax = clamp(ax - signX * overlap * 0.52, 36, W - 36);
+              bx = clamp(bx + signX * overlap * 0.52, 36, W - 36);
+              const avgVx = (avx + bvx) * 0.5;
+              const halfRel = Math.max(Math.abs(avx - bvx) * 0.5 * 0.85, 72 * sx);
+              avx = clamp(avgVx - signX * halfRel, -maxVx, maxVx);
+              bvx = clamp(avgVx + signX * halfRel, -maxVx, maxVx);
+              if (aax !== 0) aax = (avx >= 0 ? 1 : -1) * Math.abs(aax);
+              if (bax !== 0) bax = (bvx >= 0 ? 1 : -1) * Math.abs(bax);
+            }
+          }
+          if (aAir && ay >= pool.waterY) {
+            aAir = false;
+            if (targetIdx === 0) return ax;
+          }
+          if (bAir && by >= pool.waterY) {
+            bAir = false;
+            if (targetIdx === 1) return bx;
+          }
+        }
+        return targetIdx === 0 ? ax : bx;
+      }
+
       function spawnDuoJump(userA, userB, secondIsAi) {
         prepareRoundIfIdle();
         const sx = getScaleX();
@@ -2229,19 +2406,71 @@
         const a = createBaseJumper(userA, 'duo', { duoGroup: group });
         const b = createBaseJumper(userB, 'duo', { duoGroup: group, isAiBuddy: Boolean(secondIsAi) });
         const duoMaxVx = 520 * sx;
+        const snapY = H * rand(0.56, 0.68);
 
         let baseX, baseVx, vy, ax, ay;
         if (a.style.isQueen || b.style.isQueen) {
-          const k = pickLuckyQueenKinematics({
-            xMin: 100, xMax: W - 100, y0: -32,
-            vyMin: 72 * sy, vyMax: 94 * sy,
-            ayMin: 4.5 * sy, ayMax: 8.0 * sy,
-            vxRatioMin: 1.75, vxRatioMax: 3.0,
-            vxMinAbs: 165 * sx, vxMaxAbs: 300 * sx,
-            axMin: 18 * sx, axMax: 45 * sx,
-            maxVxCap: duoMaxVx
-          }, pool.targetX);
-          baseX = k.x; baseVx = k.vx; vy = k.vy; ax = k.ax; ay = k.ay;
+          const duoChance = Math.max(getQueenLuckyChance(a.style), getQueenLuckyChance(b.style));
+          const queenIdx = a.style.role === 'queen_cat' ? 0 : (b.style.role === 'queen_cat' ? 1 : (a.style.isQueen ? 0 : 1));
+          let solved = null;
+          if (duoChance >= 1 || Math.random() < duoChance) {
+            const order = [];
+            for (let i = 0; i < QUEEN_ROUTE_PROFILES.length; i++) order.push(i);
+            for (let i = order.length - 1; i > 0; i--) {
+              const r = Math.floor(Math.random() * (i + 1));
+              const tmp = order[i]; order[i] = order[r]; order[r] = tmp;
+            }
+            order.sort((u, v) => (recentQueenRoutes.includes(u) ? 1 : 0) - (recentQueenRoutes.includes(v) ? 1 : 0));
+            const attempts = duoChance >= 1 ? order.length * 3 : order.length;
+            for (let p = 0; p < attempts && !solved; p++) {
+              const profIdx = order[p % order.length];
+              const prof = QUEEN_ROUTE_PROFILES[profIdx];
+              const candX = clamp(W * rand(prof.xMin, prof.xMax), 100, W - 100);
+              const dir = prof.dir;
+              const candVy = (72 + (94 - 72) * rand(prof.vyFrac[0], prof.vyFrac[1])) * sy;
+              const candAy = rand(4.5, 8.0) * sy;
+              const candAx = dir * (18 + (45 - 18) * rand(prof.axFrac[0], prof.axFrac[1])) * sx;
+              const minVx = Math.max(candVy * 1.75, 165 * sx);
+              const maxVx = Math.min(duoMaxVx * 0.95, Math.max(candVy * 3.0, 300 * sx));
+              let prevErr = null, prevMag = null;
+              for (let s = 0; s <= 18; s++) {
+                const mag = minVx + ((maxVx - minVx) * s) / 18;
+                const err = simulateDuoLandingX(candX, dir * mag, candVy, candAx, candAy, duoMaxVx, snapY, queenIdx, a.radius, b.radius) - pool.targetX;
+                if (Math.abs(err) <= 3.0) {
+                  solved = { x: candX, vx: dir * mag, vy: candVy, ax: candAx, ay: candAy, profIdx };
+                  break;
+                }
+                if (prevErr !== null && prevErr * err <= 0) {
+                  let lo = prevMag, hi = mag, loE = prevErr;
+                  for (let it = 0; it < 10; it++) {
+                    const mid = (lo + hi) * 0.5;
+                    const mErr = simulateDuoLandingX(candX, dir * mid, candVy, candAx, candAy, duoMaxVx, snapY, queenIdx, a.radius, b.radius) - pool.targetX;
+                    if (Math.abs(mErr) <= 2.2) {
+                      solved = { x: candX, vx: dir * mid, vy: candVy, ax: candAx, ay: candAy, profIdx };
+                      break;
+                    }
+                    if (loE * mErr <= 0) hi = mid; else { lo = mid; loE = mErr; }
+                  }
+                  if (solved) break;
+                }
+                prevErr = err; prevMag = mag;
+              }
+            }
+          }
+          if (solved) {
+            recentQueenRoutes.push(solved.profIdx);
+            if (recentQueenRoutes.length > 6) recentQueenRoutes.shift();
+            baseX = solved.x; baseVx = solved.vx; vy = solved.vy; ax = solved.ax; ay = solved.ay;
+          } else {
+            const dir = Math.random() < 0.5 ? -1 : 1;
+            baseX = rand(100, W - 100);
+            vy = rand(72, 94) * sy;
+            ay = rand(4.5, 8.0) * sy;
+            const minVx = Math.max(vy * 1.75, 165 * sx);
+            const maxVx = Math.min(duoMaxVx * 0.92, Math.max(vy * 3.0, 300 * sx));
+            baseVx = dir * rand(minVx, maxVx);
+            ax = dir * rand(18, 45) * sx;
+          }
         } else {
           const dir = Math.random() < 0.5 ? -1 : 1;
           baseX = rand(100, W - 100);
@@ -2279,7 +2508,7 @@
         group.b = b;
 
         jumpers.push(a, b);
-        duoLinks.push({ a, b, snapped: false, snapY: H * rand(0.56, 0.68) });
+        duoLinks.push({ a, b, snapped: false, snapY });
         wakeEngine();
       }
 
@@ -2819,8 +3048,8 @@
         if (j.mode !== 'balloon' || j.balloons <= 0 || j.state !== 'air') return;
         const offsets = [
           { dx: -17, dy: -56, color: '#e2c6ff', hi: '#faf5ff' },
-          { dx: 17,  dy: -54, color: '#f9bfd2', hi: '#fff4f7' },
-          { dx: 0,   dy: -69, color: '#fce08b', hi: '#fffbeb' }
+          { dx: 17, dy: -54, color: '#f9bfd2', hi: '#fff4f7' },
+          { dx: 0, dy: -69, color: '#fce08b', hi: '#fffbeb' }
         ];
         ctx.save();
         ctx.translate(j.x, j.y - 13);
@@ -3183,7 +3412,7 @@
         clearTimeout(wsReconnectTimer);
         clearInterval(wsPingTimer);
         if (ws) {
-          try { ws.close(); } catch {}
+          try { ws.close(); } catch { }
           ws = null;
         }
 
@@ -3200,7 +3429,7 @@
         ws.onopen = () => {
           wsPingTimer = setInterval(() => {
             if (ws && ws.readyState === WebSocket.OPEN) {
-              try { ws.send(JSON.stringify({ event: 'pusher:ping', data: {} })); } catch {}
+              try { ws.send(JSON.stringify({ event: 'pusher:ping', data: {} })); } catch { }
             }
           }, 40000);
         };
@@ -3334,4 +3563,5 @@
     })();
   </script>
 </body>
+
 </html>
